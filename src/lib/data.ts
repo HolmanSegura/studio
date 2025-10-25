@@ -1,4 +1,4 @@
-import type { User, Invoice, Report, Reservation } from './types';
+import type { User, Invoice, Report, Reservation, ReportTypeWithIcon } from './types';
 import { subDays, format, addDays } from 'date-fns';
 import { es } from 'date-fns/locale';
 
@@ -64,6 +64,13 @@ const reports: Report[] = [
     createdAt: format(new Date(), "d 'de' MMMM, yyyy", { locale: es }),
     status: 'Registrado',
   },
+    {
+    id: 'rep-4',
+    type: 'Limpieza y mantenimiento',
+    description: 'El piso del lobby está muy resbaloso.',
+    createdAt: format(new Date(), "d 'de' MMMM, yyyy", { locale: es }),
+    status: 'En proceso',
+  },
 ];
 
 const reservations: Reservation[] = [
@@ -84,6 +91,16 @@ const reservations: Reservation[] = [
   },
 ];
 
+const reportTypes: ReportTypeWithIcon[] = [
+    { name: 'Daño en área común', iconName: 'Wrench' },
+    { name: 'Falla de equipo', iconName: 'Lightbulb' },
+    { name: 'Limpieza y mantenimiento', iconName: 'Trash2' },
+    { name: 'Seguridad', iconName: 'Shield' },
+    { name: 'Sugerencia', iconName: 'MessageSquare' },
+    { name: 'Otro', iconName: 'Info' },
+];
+
+
 // Simulate API calls
 export const getUser = async (): Promise<User> => {
   return new Promise((resolve) => setTimeout(() => resolve(user), 50));
@@ -101,18 +118,14 @@ export const getReservations = async (): Promise<Reservation[]> => {
   return new Promise((resolve) => setTimeout(() => resolve(reservations), 50));
 };
 
+export const getReportTypesWithIcons = async (): Promise<ReportTypeWithIcon[]> => {
+    return new Promise((resolve) => setTimeout(() => resolve(reportTypes), 50));
+};
+
 export const getReportTypes = async (): Promise<string[]> => {
   return new Promise((resolve) =>
     setTimeout(
-      () =>
-        resolve([
-          'Daño en área común',
-          'Falla de equipo',
-          'Limpieza y mantenimiento',
-          'Seguridad',
-          'Sugerencia',
-          'Otro',
-        ]),
+      () => resolve(reportTypes.map(rt => rt.name)),
       50
     )
   );

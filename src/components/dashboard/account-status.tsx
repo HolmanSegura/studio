@@ -17,6 +17,9 @@ import {
 import { cn } from '@/lib/utils';
 import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { Button } from '../ui/button';
+import { Download } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 interface AccountStatusProps {
   balance: number;
@@ -63,7 +66,7 @@ const InvoiceList = ({ invoices }: { invoices: Invoice[] }) => (
             <p className="font-semibold text-foreground">
               ${invoice.amount.toFixed(2)}
             </p>
-            <Badge className={cn('mt-1', getStatusClass(invoice.status))}>
+            <Badge className={cn('mt-1 transition-colors', getStatusClass(invoice.status))}>
               {invoice.status}
             </Badge>
           </div>
@@ -82,8 +85,20 @@ export default function AccountStatus({
   pendingInvoices,
   paidInvoices,
 }: AccountStatusProps) {
+  const { toast } = useToast();
   const balanceStatus = getBalanceStatus(balance);
   
+  const handleExport = () => {
+    toast({
+      title: 'Exportación iniciada',
+      description: 'Se están generando los archivos PDF y CSV.',
+    });
+    // Simulate file download
+    setTimeout(() => {
+        // In a real app, you would trigger a download here.
+    }, 1000);
+  };
+
   return (
     <Card className="h-full">
       <CardHeader>
@@ -100,10 +115,16 @@ export default function AccountStatus({
       </CardHeader>
       <CardContent>
         <Tabs defaultValue="pending">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="pending">Facturas Pendientes</TabsTrigger>
-            <TabsTrigger value="history">Historial de Pagos</TabsTrigger>
-          </TabsList>
+          <div className="flex justify-between items-center">
+            <TabsList className="grid grid-cols-2 w-auto">
+              <TabsTrigger value="pending">Facturas Pendientes</TabsTrigger>
+              <TabsTrigger value="history">Historial de Pagos</TabsTrigger>
+            </TabsList>
+             <Button variant="outline" size="sm" onClick={handleExport} className="transition-all hover:bg-secondary active:scale-95">
+                <Download className="mr-2 h-4 w-4" />
+                Exportar Historial
+            </Button>
+          </div>
           <TabsContent value="pending" className="mt-4">
             <InvoiceList invoices={pendingInvoices} />
           </TabsContent>

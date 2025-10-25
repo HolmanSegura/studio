@@ -1,3 +1,5 @@
+import type { LucideIcon } from "lucide-react";
+
 export type User = {
   id: string;
   name: string;
@@ -27,3 +29,8 @@ export type Reservation = {
   commonArea: string;
   date: Date;
 };
+
+export type ReportTypeWithIcon = {
+  name: string;
+  iconName: string;
+}

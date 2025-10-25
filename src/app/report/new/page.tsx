@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
-import { getReportTypes, getUser } from '@/lib/data';
+import { getReportTypesWithIcons, getUser } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import ReportForm from '@/components/report/report-form';
 import {
@@ -13,7 +13,7 @@ import {
 
 export default async function NewReportPage() {
   const user = await getUser();
-  const reportTypes = await getReportTypes();
+  const reportTypes = await getReportTypesWithIcons();
 
   return (
     <div className="container mx-auto max-w-2xl p-4 md:p-8">
